@@ -7,6 +7,11 @@ An interactive 3D exploration of artificial neural networks from first principle
 **Version:** 1.0.0 (11 December 2026)  
 **Status:** Feature-complete and accepted for release; public deployment and website integration pending
 
+## Licence
+
+This project is released under the MIT Licence.
+See [LICENSE](LICENSE) for details.
+
 ## Quick start
 
 Clone or download this repository and open `index.html` in a modern browser. No runtime libraries, build step or AI service are required. Select a demonstration and click **Run training**. Use the introductory instructions and **Start here** panel in the Experiment section, or read the [User Guide](documents/USER_GUIDE.md). Choose **3D · learning surface** to watch the predictions change. Slow displays individual calculation phases; Fast processes 50 examples per batch. The [engine](documents/ENGINE.md) and [visualiser](documents/VISUALISER.md) documents explain implementation and testing.
