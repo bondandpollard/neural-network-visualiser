@@ -1,4 +1,4 @@
-# Neural Network Engine — Stage 1 (v0.1)
+# Neural Network Engine — v1.0.0
 
 **Date:** 11 December 2026
 
@@ -54,20 +54,20 @@ console.log(step.forward, step.backward, step.changes);
 | `trainExample(mode, parameters, example, learningRate)` | Safe combined operation returning the complete calculation trace |
 | `evaluate(mode, parameters, examples)` | Read-only classification and mean loss |
 
-A parameter set contains `output` and, in hidden-layer mode, `hidden1` and `hidden2`. Each neuron contains `weight1`, `weight2` and `bias`. The training trace contains `before`, `forward`, `backward`, `changes` and `after`, so the future renderer can represent genuine numerical contributions, derivative propagation and parameter updates without implementing its own mathematics. Only the final output has a target and loss. All gradients use the original parameter snapshot.
+A parameter set contains `output` and, in hidden-layer mode, `hidden1` and `hidden2`. Each neuron contains `weight1`, `weight2` and `bias`. The training trace contains `before`, `forward`, `backward`, `changes` and `after`, so the renderers can represent genuine numerical contributions, derivative propagation and parameter updates without implementing its own mathematics. Only the final output has a target and loss. All gradients use the original parameter snapshot.
 
 ## Training session
 
 - `stepExample()` completes one example and returns its trace, epoch and example index. `epochLoss` is null until the final example in the epoch.
 - `stepEpoch()` completes the current epoch, including any already-processed examples.
-- `trainEpochs(count)` completes that number of epochs (the first can be a partial epoch). For interactive use, the future controller should call short batches, not block the browser with long runs.
+- `trainEpochs(count)` completes that number of epochs (the first can be a partial epoch). For interactive use, the application controller calls short batches rather than blocking the browser with long runs.
 - `state()` provides copied parameters, counters and latest completed epoch loss.
 - `history()` returns a copy of completed epoch losses.
 - `evaluate()` and `inspect(example)` do not update the network.
 - `setLearningRate(value)` changes the rate between complete examples.
 - `reset()` restores the constructor's parameters, learning rate and zero training history. A different initialisation can be supplied by creating a new session.
 
-The session does not implement GUI animation, timers or pause buttons. Stopping calls to `stepExample()` preserves the training cursor. A later controller must ensure that partial visual steps are completed or discarded safely before accepting parameter edits. The immutable-by-convention trace snapshots permit stage-by-stage display; the session itself currently commits each example atomically. Manual parameter editing and actual UI pause/resume belong to stage 2.
+The session does not implement GUI animation, timers or pause buttons. Stopping calls to `stepExample()` preserves the training cursor. The application controller stages the trace for display, commits each example once, and discards pending calculations when new parameters are applied. The immutable-by-convention trace snapshots permit stage-by-stage display; the session commits each example atomically. Manual parameter editing and UI pause/resume are implemented in the controller.
 
 ## Verification results
 
@@ -86,8 +86,8 @@ For hidden-layer XOR, using the documented initial parameters and learning rate 
 
 All differences are within the agreed absolute tolerance of 0.000001. All four examples are correctly classified. OR learns all four examples in 1000 epochs; the single-neuron XOR model cannot classify all four. Symmetric hidden-layer initialisation is also tested as an example of unsuccessful training. These are training-set evaluations, not tests of generalisation.
 
-The comparison uses the published rounded C++ results, not a newly compiled execution of the C++ reference. The stage 1 engine has no browser interface; graphical rendering, UI controls and browser acceptance testing are not yet implemented.
+The comparison uses the published rounded C++ results, not a newly compiled execution of the C++ reference. The engine itself has no browser interface; the completed application supplies controls, 2D and 3D rendering, and browser regression testing independently.
 
-## Next stage
+## Integration
 
-Develop the basic interactive visualiser using the engine's calculation traces. Verify displayed quantities, control behaviour, the loss chart and decision regions before implementing the cinematic 3D scene. Full 3D loss and prediction surfaces remain deferred enhancements as specified in the project README.
+The mathematical engine has remained unchanged since Stage 1. The completed application uses its calculation traces and read-only forward passes to render the network, prediction surface and supporting charts. See [VISUALISER.md](VISUALISER.md) for the complete application's regression results and [USER_GUIDE.md](USER_GUIDE.md) for operating instructions.

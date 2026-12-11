@@ -1,10 +1,10 @@
-# Interactive visualiser — Stage 5 (v0.5)
+# Interactive visualiser — v1.0.0
 
 11 December 2026
 
 ## Installation
 
-Extract the Stage 5 update into the repository root containing the accepted Stage 1–4 files. Replace the supplied files when prompted. Open `index.html` in a modern browser. The mathematical engine, its 27 regression tests, the Stage 2 chart renderer and the Stage 3 network renderer remain unchanged. No external runtime libraries or services are used.
+Clone or download the complete repository and open `index.html` in a modern browser. Keep the original directory structure intact. No external runtime libraries or services are used. The mathematical engine and its 27 regression tests remain unchanged since Stage 1. See [USER_GUIDE.md](USER_GUIDE.md) for local operation and the introductory experiments.
 
 ## Training controls
 
@@ -53,7 +53,7 @@ A second three-dimensional view now shows the current prediction surface across 
 | Blue / amber post | Target value at that training example |
 | Morph animation during an update | Transition from the pre-update surface to the committed post-update surface |
 
-The accepted projection scale is 450; the original camera pitch and vertical position are retained. Intermediate morph frames interpolate predictions between real endpoints, not additional training states. In Hidden-layer XOR mode this makes the emergence of the non-linear solution visible. The surface can be rotated, tilted and zoomed using the same controls as the network view. The browser's `prefers-reduced-motion` preference disables the morph animation without changing any calculations.
+The default projection scale is 450; camera yaw is −0.55, pitch is −0.28, zoom is 1 and the vertical position is 0.72 of the canvas height. Intermediate morph frames interpolate predictions between real endpoints, not additional training states. In Hidden-layer XOR mode this makes the emergence of the non-linear solution visible. The surface can be rotated, tilted and zoomed using the same controls as the network view. The browser's `prefers-reduced-motion` preference disables the morph animation without changing any calculations.
 
 ## Supporting charts
 
@@ -79,8 +79,8 @@ python test/visualiser-browser.test.py
 
 Set `CHROMIUM_PATH` to use a locally installed Chromium executable. All 15 browser check groups passed, including the seven contextual educational panels, the 50-example speed label, camera rotation by buttons and dragging, the new learning-surface view, zoom and reset, component selection, 2D fallback, changing animation frames, staged commits, parameter editing, OR, single-neuron XOR, pause/resume during a pending calculation, 5,000-epoch hidden XOR, mobile width, reduced motion and absence of browser exceptions. The hidden XOR run still displayed predictions 0.070415, 0.936063, 0.942592 and 0.062388 with last mean training loss 0.004065.
 
-The browser test injects the exact HTML, CSS and JavaScript files in declared order into a real Chromium page. It exercises controls and rendering but does not test local-file or hosted URL resolution. Manual acceptance in the user's browser remains necessary.
+The browser test injects the exact HTML, CSS and JavaScript files in declared order into a real Chromium page. It exercises controls and rendering but does not test local-file or hosted URL resolution. The developer has manually accepted the application in their browser. Hosted URL resolution remains to be verified after publication.
 
-## Outstanding
+## Release status
 
-Stage 5 adds contextual explanations and [USER_GUIDE.md](USER_GUIDE.md). Stage 6 final acceptance testing, licensing, publication and website integration remain outstanding. A true parameter-space loss landscape remains outside the agreed version 1 scope. No website or reference C++ files have been modified.
+The introductory instructions, seven contextual educational panels and [USER_GUIDE.md](USER_GUIDE.md) complete the agreed application scope. The application has been accepted for v1.0.0 release. Licence confirmation, GitHub Pages publication and website integration remain outstanding. A parameter-space loss landscape remains outside the agreed version 1 scope. Independent learner feedback is desirable; technical testing alone does not establish educational effectiveness. No website or reference C++ files have been modified.

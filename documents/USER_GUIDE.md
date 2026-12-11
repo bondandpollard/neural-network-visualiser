@@ -1,6 +1,6 @@
 # How Neural Networks Learn — User Guide
 
-**Version:** 0.5 — educational content (11 December 2026)
+**Version:** 1.0.0 (11 December 2026)
 
 This application demonstrates how a small artificial neural network learns through numerical calculations. It is inspired by Geoffrey Hinton's explanations of learning and uses the algorithms in Ian Bond's [C++ AI demonstration](https://github.com/bondandpollard/ai). No calculus, machine-learning libraries or AI services are required to use it.
 
@@ -8,7 +8,9 @@ This application demonstrates how a small artificial neural network learns throu
 
 Download or clone the repository and open `index.html` in a modern browser. Keep the `css/` and `js/` folders in their original positions. JavaScript must be enabled. The application runs locally; internet access is needed only for external documentation links or a hosted deployment. If local-file access is restricted, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/`.
 
-Use the **Start here** panel in the Experiment section and expand the explanatory panels beside the visualisations as needed. The calculation inspector includes optional equations.
+Read the visible introduction and running instructions in the Experiment section. Select a demonstration, leave the reference settings unchanged and click **Run training**. Choose Slow to observe each calculation or Fast to watch many training examples. Select **3D · learning surface** in the Network view to see the learned predictions change. Use **Reset experiment** to start again.
+
+Expand **Start here: four short experiments** or any of the contextual educational panels for further guidance. The calculation inspector includes optional equations.
 
 ## Four experiments
 

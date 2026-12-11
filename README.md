@@ -4,11 +4,12 @@ An interactive 3D exploration of artificial neural networks from first principle
 
 **Author:** Ian Bond — Bond & Pollard Ltd  
 **Project:** `neural-network-visualiser`  
-**Status:** v0.5 — educational content implemented; final acceptance and publication pending
+**Version:** 1.0.0 (11 December 2026)  
+**Status:** Feature-complete and accepted for release; public deployment and website integration pending
 
 ## Quick start
 
-Clone or download this repository and open `index.html` in a modern browser. No runtime libraries, build step or AI service are required. Use the **Start here** panel or read the [User Guide](documents/USER_GUIDE.md). The [engine](documents/ENGINE.md) and [visualiser](documents/VISUALISER.md) documents explain implementation and testing.
+Clone or download this repository and open `index.html` in a modern browser. No runtime libraries, build step or AI service are required. Select a demonstration and click **Run training**. Use the introductory instructions and **Start here** panel in the Experiment section, or read the [User Guide](documents/USER_GUIDE.md). Choose **3D · learning surface** to watch the predictions change. Slow displays individual calculation phases; Fast processes 50 examples per batch. The [engine](documents/ENGINE.md) and [visualiser](documents/VISUALISER.md) documents explain implementation and testing.
 
 Run `node --test test/*.test.js` from the repository root. The optional browser regression script requires Python Playwright and Chromium. Public deployment is pending.
 
@@ -20,13 +21,13 @@ The application is inspired by Geoffrey Hinton's explanations of neural network 
 
 Even when the calculations are understood individually, it can be difficult to visualise how changes to weights and biases collectively enable a network to learn. The purpose of this application is to bridge that gap through interactive graphics, animation and explanations supported by actual numerical calculations.
 
-The visual presentation should have the appearance of a science-fiction computer interface, whilst depicting real science rather than simulated or predetermined learning. The neural network will actually train in the browser.
+The visual presentation has the appearance of a science-fiction computer interface, whilst depicting real science rather than simulated or predetermined learning. The neural network actually trains in the browser.
 
-The existing C++ project will remain unchanged and independently usable. It will serve as the mathematical reference implementation for the new application.
+The existing C++ project remains unchanged and independently usable. It serves as the mathematical reference implementation.
 
 ## 2. Objectives and scope
 
-Version 1 will demonstrate how a small feed-forward neural network learns a binary classification problem, culminating in the successful training of a two-input, two-hidden-neuron, one-output-neuron network on the XOR truth table.
+Version 1 demonstrates how a small feed-forward neural network learns a binary classification problem, culminating in the successful training of a two-input, two-hidden-neuron, one-output-neuron network on the XOR truth table.
 
 The objectives are to:
 
@@ -39,11 +40,13 @@ The objectives are to:
 
 This is an educational and technical portfolio project, not a commercial machine-learning product. Its educational effectiveness is a hypothesis to be assessed through user testing, not an established result.
 
-## 3. Functional requirements
+## 3. Functional requirements and delivered features
+
+The following records the agreed requirements against which the application was developed and accepted.
 
 ### 3.1 Demonstrations
 
-The application will provide four progressively more advanced demonstrations corresponding to the existing C++ programs.
+The application provides four progressively more advanced demonstrations corresponding to the existing C++ programs.
 
 | Demonstration | Reference program | Purpose |
 | --- | --- | --- |
@@ -52,11 +55,11 @@ The application will provide four progressively more advanced demonstrations cor
 | Attempt XOR | `nn_xor.cpp` | Observe the limitations of a single neuron, even with repeated training. |
 | Learn XOR with a hidden layer | `nn_hidden_xor.cpp` | Observe a multilayer network learning a non-linearly separable classification problem. |
 
-The single-neuron demonstration will allow direct experimentation with parameters and inspection of the calculations for one training example. Dataset-based demonstrations will allow repeated training on the relevant truth table.
+The single-neuron demonstration allows direct experimentation with parameters and inspection of the calculations for one training example. Dataset-based demonstrations allow repeated training on the relevant truth table.
 
 ### 3.2 Training controls
 
-The user will be able to:
+The user can:
 
 - Select a demonstration and restore its documented default parameters.
 - Inspect and change initial weights, biases and learning rate before training or while paused.
@@ -73,7 +76,7 @@ Continuous training must use the same mathematical operations as single-step tra
 
 ### 3.3 Three-dimensional network visualisation
 
-The network should be presented in a dark, cinematic, interactive 3D scene. Neurons and their connections will be rendered with clear labels, readable values and meaningful visual effects. Users must be able to rotate and zoom the network and restore a default camera view.
+The network is presented in a dark, cinematic, interactive 3D scene. Neurons and their connections are rendered with clear labels, readable values and meaningful visual effects. Users must be able to rotate and zoom the network and restore a default camera view.
 
 Every educational visual effect must correspond to a real mathematical value or operation.
 
@@ -93,13 +96,13 @@ Forward propagation, backpropagation and parameter updates must be visually dist
 
 Users must be able to pause the animation and inspect a neuron or connection to see its actual values. Colours and visual effects must not be the sole means of conveying information. The diagram must remain usable without camera movement or continuous animation.
 
-The network topology will remain fixed during each demonstration; learning changes its numerical parameters, not the number or physical position of neurons. Decorative effects must not suggest otherwise.
+The network topology remains fixed during each demonstration; learning changes its numerical parameters, not the number or physical position of neurons. Decorative effects must not suggest otherwise.
 
 ### 3.4 Supporting visualisations
 
-Version 1 will include:
+Version 1 includes:
 
-- A sigmoid curve illustrating how the weighted sum affects activation, with an optional tangent showing the local derivative.
+- A sigmoid curve illustrating how the weighted sum affects activation, with a tangent showing the local derivative.
 - A loss chart showing the actual average loss encountered in each training epoch.
 - A two-dimensional input-space view showing the four training examples and the current classification regions at a prediction threshold of 0.5.
 
@@ -109,7 +112,7 @@ The interactive 3D prediction surface was separately approved and implemented in
 
 ### 3.5 Educational explanations
 
-The explanations will follow the same order as the learning process:
+The educational content includes a visible introduction, concise running instructions and seven collapsible panels. The explanations cover the following concepts:
 
 1. Inputs, weights and biases.
 2. Weighted sum and sigmoid activation.
@@ -121,11 +124,11 @@ The explanations will follow the same order as the learning process:
 8. Dataset training, epochs and the limitation of a single neuron.
 9. Hidden layers and learning XOR.
 
-Each explanation should begin with an intuitive description, supported by graphics and actual values. Equations and corresponding C++ or JavaScript calculations will be available as optional detail. Calculus notation must not be a prerequisite for using the application.
+The explanations use intuitive descriptions supported by graphics and actual values. Equations and a worked numerical example are available as optional detail; the source code is available separately. Calculus notation is not a prerequisite for using the application.
 
 ## 4. Mathematical requirements
 
-The implementation will preserve the algorithms, terminology and training order of the [C++ reference project](https://github.com/bondandpollard/ai).
+The implementation preserves the algorithms, terminology and training order of the [C++ reference project](https://github.com/bondandpollard/ai).
 
 For a neuron with two inputs:
 
@@ -161,7 +164,7 @@ new_parameter = old_parameter - learning_rate * gradient
 
 The dataset is processed in the order specified by the reference programs. Parameters are updated after each training example (stochastic gradient descent). One epoch is one complete pass through the dataset. All nine gradients in the hidden-layer network are calculated before any of its parameters are updated.
 
-The average epoch loss is the mean of the losses encountered during that epoch, before each training example's parameter update. A separate evaluation of the current model will calculate predictions and loss without changing any parameters. These two loss measurements must not be confused.
+The average epoch loss is the mean of the losses encountered during that epoch, before each training example's parameter update. A separate evaluation of the current model calculates predictions and loss without changing any parameters. These two loss measurements must not be confused.
 
 Successful classification is defined using a threshold of 0.5, with predictions at or above 0.5 classified as 1. Training success is dependent upon initial parameters, learning rate and architecture. Loss need not decrease at every update, and convergence is not guaranteed for arbitrary initialisation.
 
@@ -169,7 +172,7 @@ The demonstration evaluates the original training examples. It does not establis
 
 ## 5. Technical architecture
 
-The application will use HTML, CSS and JavaScript, with an independent mathematical engine and separate rendering and user-interface components.
+The application uses HTML, CSS and JavaScript, with an independent mathematical engine and separate rendering and user-interface components.
 
 ```text
 User controls and educational explanations
@@ -180,16 +183,16 @@ User controls and educational explanations
                    |
     Calculated state and step results
          /          |          \
-  3D network    Loss chart    Input-space view
+  Network views   Charts    3D prediction surface
 ```
 
-The mathematical engine must not depend on the DOM, Canvas, the renderer or animation timing. It must be possible to execute and test it independently. The renderer will display the engine's calculated state and must not modify the trainable parameters.
+The mathematical engine must not depend on the DOM, Canvas, the renderer or animation timing. It must be possible to execute and test it independently. The renderer displays the engine's calculated state and must not modify the trainable parameters.
 
-A lightweight Canvas-based 3D projection is the proposed starting point. The choice of rendering implementation will be validated with a small prototype. No general-purpose graphics engine will be developed merely for this project. External runtime dependencies should be avoided unless a specific benefit justifies them.
+The delivered application uses lightweight Canvas-based perspective projection for both 3D views and SVG for the static network diagram. It has no external runtime dependencies or general-purpose graphics engine.
 
-The application will be served as static files. GitHub Pages is the intended public deployment platform. There will be no account creation, server-side storage, telemetry or external AI API requirement. Offline operation after downloading the files is desirable; if browser security restrictions require a local static HTTP server, the user guide will explain how to use one.
+The application consists of static files, with GitHub Pages as the intended public deployment platform. No account creation, server-side storage, telemetry or external AI API is required. It runs locally after downloading the files; the user guide explains how to use a local static HTTP server if necessary.
 
-### 5.1 Proposed repository structure
+### 5.1 Repository structure
 
 ```text
 neural-network-visualiser/
@@ -216,11 +219,11 @@ neural-network-visualiser/
     └── visualiser-browser.test.py
 ```
 
-This is an indicative structure, not a requirement to create empty files or additional abstractions. The application will reside at the repository root; a separate `web/` directory is unnecessary. Additional modules, including a surface renderer, will be introduced only if justified.
+The application resides at the repository root. Confirm the licence before publication.
 
 ## 6. Regression testing
 
-The JavaScript engine will be verified against the original C++ implementation. Automated tests should cover:
+The JavaScript engine has been verified against the published results of the original C++ implementation. Automated tests cover:
 
 - Weighted sum, sigmoid, squared error and their derivatives.
 - Forward propagation through the single-neuron and hidden-layer models.
@@ -232,7 +235,7 @@ The JavaScript engine will be verified against the original C++ implementation. 
 - The verified hidden-layer XOR training run.
 - Deterministic reset, pause/resume equivalence, evaluation without parameter updates and invalid input handling.
 
-Browser acceptance testing will verify the controls, rendering, displayed values, keyboard access, responsiveness and safe cancellation of continuous training. Single-step and continuous training must produce equivalent results when supplied with the same parameters and number of examples.
+The regression suite comprises 40 JavaScript tests (27 engine, 7 network renderer and 6 learning surface) and 15 browser check groups. All passed on the final introductory version before the release label was changed. The browser checks exercise controls, rendering, reference predictions, mobile width and reduced motion. See [VISUALISER.md](documents/VISUALISER.md) for coverage and limitations. Single-step and continuous training produce equivalent mathematical results for identical training sequences.
 
 ### 6.1 Reference acceptance test — hidden-layer XOR
 
@@ -258,13 +261,13 @@ Learning rate: `0.1`. Training epochs: `5000`.
 | 1 | 0.257905 |
 | 5000 | 0.00406541 |
 
-The JavaScript results must agree with the C++ reference values to within a documented numerical tolerance appropriate to the reference output precision (an initial absolute tolerance of `0.000001` is proposed for these published rounded results). More detailed reference results will be generated if necessary. All four predictions must be correctly classified.
+The agreed absolute tolerance for the published rounded C++ reference values is `0.000001`. All four predictions must be correctly classified.
 
 These are published C++ reference results. The JavaScript engine reproduces them within the stated absolute tolerance; see [ENGINE.md](documents/ENGINE.md).
 
-## 7. Incremental development plan
+## 7. Incremental development record
 
-Development will follow Gall's Law: establish a simple working system, verify it, and introduce complexity incrementally.
+Development followed Gall's Law: establish a simple working system, verify it, and introduce complexity incrementally.
 
 | Stage | Deliverable | Completion criterion |
 | --- | --- | --- |
@@ -275,9 +278,9 @@ Development will follow Gall's Law: establish a simple working system, verify it
 | 5 | Educational explanations | Contextual explanations, optional mathematics and user guide. |
 | 6 | Release and website integration | Regression and acceptance tests pass; documentation and deployment are complete. |
 
-Stages 1–4 have been accepted by the developer; Stage 5 content awaits manual review. Each stage must leave a working, testable implementation. The basic visualiser is an independently usable fallback if 3D development proves disproportionate. It is not the intended final visual design; the animated 3D network remains a version 1 objective.
+Stages 1–5 and the final introductory instructions have been accepted by the developer. Stage 6 comprises release preparation, publication and website integration. Each development stage left a working, testable implementation. The static 2D view remains available alongside the two 3D views.
 
-At the end of stage 2, establish a realistic time budget for completing the 3D view based on the prototype and other work priorities. If the budget is exceeded, reduce visual complexity rather than expand the project indefinitely. Optional enhancements will be considered separately after version 1.
+Version 1.0.0 is feature-complete. Optional enhancements will be considered separately after release.
 
 ## 8. Scope control
 
@@ -303,21 +306,22 @@ If an enhancement does not meet these criteria, it should be deferred or rejecte
 
 ## 9. Release acceptance criteria
 
-Version 1 is complete when:
+Development acceptance is recorded below; the external publication checks remain open.
 
-- [ ] All four demonstrations are implemented and usable.
-- [ ] The mathematical engine passes the agreed automated regression tests.
-- [ ] The hidden-layer XOR reference run matches the C++ results within tolerance.
-- [ ] The single-neuron XOR demonstration accurately illustrates its architectural limitation.
-- [ ] Play, pause, resume, reset and step controls operate correctly.
-- [ ] The 3D network accurately reflects engine values and calculation stages, with an accessible static or reduced-motion mode.
-- [ ] The loss chart, sigmoid view and decision regions reflect actual calculations.
-- [ ] Users can inspect actual activations, weights, biases and gradients.
-- [ ] Explanations are understandable without calculus and detailed mathematics is available where needed.
-- [ ] Manual browser acceptance testing is complete, including at least one walkthrough by a learner unfamiliar with backpropagation where practicable. Feedback and limitations are recorded; no claim of educational effectiveness is made solely from technical tests.
-- [ ] README, engine and visualiser technical documentation, and user guide reflect the delivered application.
-- [ ] The licence is selected and the public deployment has been tested.
-- [ ] Website links have been added and acceptance-tested.
+- [x] All four demonstrations implemented and accepted.
+- [x] All 40 JavaScript regression tests passed.
+- [x] Hidden-layer XOR reference run matches the C++ results within tolerance.
+- [x] Single-neuron XOR illustrates its architectural limitation.
+- [x] Run, pause, resume, reset and step controls tested.
+- [x] 3D network, static 2D view and reduced-motion behaviour implemented and tested.
+- [x] Loss chart, sigmoid view, decision regions and 3D prediction surface reflect actual calculations (with documented visual interpolation).
+- [x] Numerical activation, weight, bias and gradient inspectors implemented.
+- [x] Introductory instructions, contextual explanations and optional mathematics implemented and accepted by the developer.
+- [x] README, engine documentation, visualiser documentation and user guide updated for v1.0.0.
+- [ ] Confirm licence and publish repository; verify GitHub Pages operation.
+- [ ] Add and acceptance-test website links.
+
+The developer has manually accepted the application. Independent learner feedback remains desirable; no formal learner walkthrough is recorded and educational effectiveness has not been established. Browser regression tests do not establish hosted URL resolution or comprehensive accessibility conformance.
 
 ## 10. Website integration
 
@@ -329,7 +333,7 @@ https://bondandpollard.github.io/neural-network-visualiser/
 
 Add a launch button to the existing AI technical article and a concise entry on the Bond & Pollard Applications page. The new repository can be linked from that entry. Check existing Downloads content before deciding whether an amendment is necessary.
 
-The application will be a demonstration hosted separately from the production ROTA and RUNOFF Index applications. The original `ai` C++ repository will remain unchanged.
+The application is intended to be hosted separately from the production ROTA and RUNOFF Index applications. The original `ai` C++ repository remains unchanged.
 
 ## 11. References
 
