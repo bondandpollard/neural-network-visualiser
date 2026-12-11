@@ -4,7 +4,13 @@ An interactive 3D exploration of artificial neural networks from first principle
 
 **Author:** Ian Bond — Bond & Pollard Ltd  
 **Project:** `neural-network-visualiser`  
-**Status:** Proposed — development not commenced
+**Status:** v0.5 — educational content implemented; final acceptance and publication pending
+
+## Quick start
+
+Clone or download this repository and open `index.html` in a modern browser. No runtime libraries, build step or AI service are required. Use the **Start here** panel or read the [User Guide](documents/USER_GUIDE.md). The [engine](documents/ENGINE.md) and [visualiser](documents/VISUALISER.md) documents explain implementation and testing.
+
+Run `node --test test/*.test.js` from the repository root. The optional browser regression script requires Python Playwright and Chromium. Public deployment is pending.
 
 ## 1. Introduction
 
@@ -99,7 +105,7 @@ Version 1 will include:
 
 The decision regions must be calculated from the current model, not drawn from the expected OR or XOR truth table. The XOR example with a hidden layer must not be depicted as a successful classification until the actual predictions satisfy the criterion.
 
-An interactive 3D prediction surface and 3D loss landscape are proposed enhancements, not prerequisites for version 1. They should be added only if the core visualisation is complete and their educational benefit justifies the additional effort.
+The interactive 3D prediction surface was separately approved and implemented in v0.4. It samples the current network function; visual interpolation is not an additional training state. A parameter-space 3D loss landscape remains deferred.
 
 ### 3.5 Educational explanations
 
@@ -196,14 +202,18 @@ neural-network-visualiser/
 ├── js/
 │   ├── neural-network-engine.js
 │   ├── network-renderer.js
+│   ├── network-3d.js
+│   ├── learning-surface.js
 │   └── application.js
 ├── documents/
-│   ├── FUNCTIONAL_SPECIFICATION.md
-│   ├── TECHNICAL_SPECIFICATION.md
+│   ├── ENGINE.md
+│   ├── VISUALISER.md
 │   └── USER_GUIDE.md
 └── test/
     ├── neural-network.test.js
-    └── browser-test.*
+    ├── network-3d.test.js
+    ├── learning-surface.test.js
+    └── visualiser-browser.test.py
 ```
 
 This is an indicative structure, not a requirement to create empty files or additional abstractions. The application will reside at the repository root; a separate `web/` directory is unnecessary. Additional modules, including a surface renderer, will be introduced only if justified.
@@ -250,7 +260,7 @@ Learning rate: `0.1`. Training epochs: `5000`.
 
 The JavaScript results must agree with the C++ reference values to within a documented numerical tolerance appropriate to the reference output precision (an initial absolute tolerance of `0.000001` is proposed for these published rounded results). More detailed reference results will be generated if necessary. All four predictions must be correctly classified.
 
-These are existing C++ reference results, not results of an implemented JavaScript application. The JavaScript tests have yet to be written and executed.
+These are published C++ reference results. The JavaScript engine reproduces them within the stated absolute tolerance; see [ENGINE.md](documents/ENGINE.md).
 
 ## 7. Incremental development plan
 
@@ -261,10 +271,11 @@ Development will follow Gall's Law: establish a simple working system, verify it
 | 1 | Mathematical engine | Independent engine passes numerical and C++ reference tests. |
 | 2 | Basic interactive visualiser | Training controls, live values, loss chart and decision regions work without 3D. |
 | 3 | Cinematic 3D network | Rotatable animated network accurately depicts forward propagation, backpropagation and parameter updates. |
-| 4 | Educational explanations | All four demonstrations are understandable without calculus; optional mathematical detail is correct. |
-| 5 | Release and website integration | Regression and acceptance tests pass; documentation and deployment are complete. |
+| 4 | Learning surface (approved enhancement) | Rotatable 3D surface of actual predictions. |
+| 5 | Educational explanations | Contextual explanations, optional mathematics and user guide. |
+| 6 | Release and website integration | Regression and acceptance tests pass; documentation and deployment are complete. |
 
-Each stage must leave a working, testable implementation. The basic visualiser is an independently usable fallback if 3D development proves disproportionate. It is not the intended final visual design; the animated 3D network remains a version 1 objective.
+Stages 1–4 have been accepted by the developer; Stage 5 content awaits manual review. Each stage must leave a working, testable implementation. The basic visualiser is an independently usable fallback if 3D development proves disproportionate. It is not the intended final visual design; the animated 3D network remains a version 1 objective.
 
 At the end of stage 2, establish a realistic time budget for completing the 3D view based on the prototype and other work priorities. If the budget is exceeded, reduce visual complexity rather than expand the project indefinitely. Optional enhancements will be considered separately after version 1.
 
@@ -277,7 +288,7 @@ The following are outside version 1:
 - Large language models, GPU training and production AI infrastructure.
 - User accounts, cloud storage, subscriptions and commercial product development.
 - Photorealistic graphics, complex cinematic sequences and a general-purpose 3D engine.
-- Full interactive 3D loss landscapes and prediction surfaces, unless separately approved as later enhancements.
+- Full interactive 3D parameter-space loss landscapes. The prediction surface was separately approved.
 
 A 3D loss landscape for two weights is only a slice through the full parameter space. Other parameters must be held fixed or their changes explicitly accounted for. In the nine-parameter XOR network, a two-dimensional parameter slice cannot represent the complete optimisation trajectory. Any future landscape must label these limitations and use the actual computed loss rather than an invented surface presented as the real model.
 
@@ -304,7 +315,7 @@ Version 1 is complete when:
 - [ ] Users can inspect actual activations, weights, biases and gradients.
 - [ ] Explanations are understandable without calculus and detailed mathematics is available where needed.
 - [ ] Manual browser acceptance testing is complete, including at least one walkthrough by a learner unfamiliar with backpropagation where practicable. Feedback and limitations are recorded; no claim of educational effectiveness is made solely from technical tests.
-- [ ] README, functional specification, technical specification and user guide reflect the delivered application.
+- [ ] README, engine and visualiser technical documentation, and user guide reflect the delivered application.
 - [ ] The licence is selected and the public deployment has been tested.
 - [ ] Website links have been added and acceptance-tested.
 

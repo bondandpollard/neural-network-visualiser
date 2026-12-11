@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how artificial neurons learn through interactive demonstrations of forward propagation, backpropagation and gradient descent.">
+  <title>How Neural Networks Learn | Bond &amp; Pollard</title>
+  <link rel="stylesheet" href="css/neural-network.css">
+  <script defer src="js/neural-network-engine.js"></script>
+  <script defer src="js/network-renderer.js"></script>
+  <script defer src="js/network-3d.js"></script>
+  <script defer src="js/learning-surface.js"></script>
+  <script defer src="js/application.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="eyebrow">BOND &amp; POLLARD / AI LAB</p><h1>How Neural Networks Learn</h1><p>Explore real neural network calculations, from a single neuron to learning XOR.</p></div>
+    <span class="version">v0.5 · Interactive learning guide</span>
+  </header>
+  <main>
+    <section class="panel setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">01 / Experiment</h2>
+      <p>A neural network learns by comparing its predictions with known answers (targets) and adjusting its weights and biases to reduce the error. These four interactive models perform real calculations in your browser. No knowledge of calculus is required.</p>
+      <p>Start with a <strong>Single neuron</strong> learning one example, then try <strong>OR</strong> (either input is 1) and <strong>XOR</strong> (exactly one input is 1). A single neuron can learn OR but cannot solve XOR. The <strong>Hidden-layer XOR</strong> model demonstrates how additional neurons can overcome this limitation.</p>
+      <p><strong>How to run:</strong> Select a demonstration below, leave the default parameters unchanged and click <strong>Run training</strong>. Choose Slow to watch individual calculations, or Fast to observe learning over many epochs. Use <strong>Step calculation</strong> to explore one stage at a time, and select <strong>3D · learning surface</strong> in the Network view to watch the learned predictions take shape. Reset experiment to start again.</p>
+      <details class="component-panel" id="quick-start"><summary>Start here: four short experiments</summary>
+        <ol>
+          <li><strong>Single neuron:</strong> restore defaults, then click Step calculation three times. Watch the prediction, gradients and parameter update. Repeat to see the prediction approach the target.</li>
+          <li><strong>Learn OR:</strong> select Fast and run 1,000 epochs. All four input combinations can be classified by one straight boundary.</li>
+          <li><strong>Attempt XOR:</strong> run 5,000 epochs. The single neuron cannot classify all four examples, regardless of how many times it trains.</li>
+          <li><strong>Hidden-layer XOR:</strong> run 5,000 epochs with the reference defaults. Select the learning surface to watch two opposite corners rise and the other two fall.</li>
+        </ol>
+        <p class="small muted">An example is one input pair and its expected answer; an epoch is one complete pass through the examples. Fast processes 50 examples per batch, not 50 epochs. Speed changes display timing, not the learning rate.</p>
+      </details>
+      <div class="setup-grid">
+        <label>Demonstration<select id="mode"><option value="neuron">1 — Single neuron</option><option value="or">2 — Learn OR</option><option value="xor">3 — Attempt XOR</option><option value="hidden-xor">4 — Hidden-layer XOR</option></select></label>
+        <label>Learning rate<input id="rate" type="number" min="0.000001" step="any" value="0.1"></label>
+        <label>Stop at epoch<input id="epoch-limit" type="number" min="1" max="100000" step="1" value="5000"></label>
+        <label>Training speed<select id="speed"><option value="slow">Slow · animated calculation phases</option><option value="normal" selected>Normal · sampled updates</option><option value="fast">Fast · batches of 50</option></select></label>
+      </div>
+      <p id="mode-description" class="muted"></p>
+      <div id="custom-example" class="example-fields" hidden>
+        <label>Input 1<input id="input1" type="number" min="0" max="1" step="any" value="1"></label>
+        <label>Input 2<input id="input2" type="number" min="0" max="1" step="any" value="0"></label>
+        <label>Target<input id="target" type="number" min="0" max="1" step="any" value="1"></label>
+      </div>
+      <div class="actions"><button id="play" class="primary">Run training</button><button id="pause" disabled>Pause</button><button id="step-phase">Step calculation</button><button id="step-example">Step example</button><button id="step-epoch">Step epoch</button><button id="reset">Reset experiment</button><button id="defaults">Restore defaults</button></div>
+      <p id="status" role="status" class="status"></p><p id="error" role="alert" class="error" hidden></p>
+    </section>
+    <div class="workspace">
+      <section class="panel network-panel" aria-labelledby="network-title">
+        <div class="section-head"><h2 id="network-title">02 / Neural network</h2><label class="compact">Inspect example<select id="inspect"></select></label></div>
+        <div class="metrics"><div><span>Epochs completed</span><strong id="epochs">0</strong></div><div><span>Examples processed</span><strong id="examples">0</strong></div><div><span>Correct classifications</span><strong id="correct">—</strong></div><div><span>Last epoch loss</span><strong id="epoch-loss">—</strong></div></div>
+        <div class="phase-strip" id="phases"><span data-phase="forward">1. Forward pass</span><span data-phase="backward">2. Backpropagation</span><span data-phase="update">3. Update</span></div>
+        <div class="view-toolbar">
+          <label>Network view<select id="network-view"><option value="3d">3D · live animation</option><option value="surface">3D · learning surface</option><option value="2d">2D · static diagram</option></select></label>
+          <div id="camera-controls" class="camera-controls" aria-label="Camera controls">
+            <button id="rotate-left" title="Rotate left" aria-label="Rotate left">↶</button><button id="rotate-right" title="Rotate right" aria-label="Rotate right">↷</button><button id="tilt-up" title="Tilt up" aria-label="Tilt up">↑</button><button id="tilt-down" title="Tilt down" aria-label="Tilt down">↓</button><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="camera-reset">Reset view</button>
+          </div>
+        </div>
+        <div id="scene3d" class="network scene3d"><canvas id="network-canvas" width="800" height="420" aria-label="Perspective view of the neural network. Drag to rotate or use the camera buttons. Select a neuron or connection using the inspector below."></canvas></div>
+        <div id="surface3d" class="network scene3d" hidden><canvas id="surface-canvas" width="800" height="420" aria-label="Perspective prediction surface. Drag to rotate or use the camera buttons. Surface height equals the current prediction."></canvas></div>
+        <div id="network" class="network" aria-label="Neural network diagram" hidden></div>
+        <p id="camera-help" class="muted small">Drag to rotate; use the buttons to tilt or zoom. Select a neuron or connection to inspect its actual values. In Slow mode, each phase is displayed before the next calculation.</p>
+        <div class="legend"><span class="positive">● Positive weight / high prediction</span><span class="negative">● Negative weight / low prediction</span><span>Thickness = |weight| (capped)</span><span>Node fill = activation</span><span class="backward-key">● Backward derivative</span><span class="update-key">● Parameter update / current prediction</span></div>
+        <p id="trace-caption" class="muted"></p>
+        <details class="component-panel" id="guide-phases"><summary>What happens during learning?</summary>
+          <p><strong>Forward propagation:</strong> each neuron multiplies its inputs by weights, adds a bias and applies the sigmoid function to produce its output. The final prediction is compared with the target. The squared difference is the loss.</p>
+          <p><strong>Backpropagation:</strong> work backwards from the final loss to calculate how sensitive it is to each weight and bias. A gradient is a local slope, not a new weight or a separate error target for a hidden neuron. No parameter has changed at this stage.</p>
+          <p><strong>Gradient descent:</strong> subtract the learning rate times each gradient from its parameter. A positive gradient suggests decreasing the parameter; a negative gradient suggests increasing it. All gradients are calculated using the old weights before any are updated. The next example uses the updated values.</p>
+          <p>In the live network, moving pulses explain the order of operations. Blue and amber forward pulses represent positive and negative weighted contributions; violet and amber backward pulses represent signed derivative contributions. They are not physical electrical signals. Watch the green highlights during updates and inspect the actual numbers below.</p>
+        </details>
+        <details class="component-panel" id="guide-surface"><summary>How to read the 3D learning surface</summary>
+          <p>Each position on the horizontal plane is a possible input pair. Height is the network prediction, between 0 and 1. Blue indicates higher predictions; amber indicates lower predictions. Green markers are predictions for actual examples; blue or amber markers are their targets.</p>
+          <p>Train OR and then compare single-neuron XOR with hidden-layer XOR. The latter can form two high and two low opposite corners. The mesh is sampled from the network's actual calculations; points between the training examples are interpolated behaviour, not additional examples. During a committed update, the visual transition blends the before and after surfaces; intermediate animation frames are not additional training states. This is a prediction surface, not a loss landscape.</p>
+        </details>
+        <details id="component-panel" class="component-panel" open><summary>Neuron / connection inspector</summary><label class="compact">Inspect component<select id="component-select"></select></label><div id="component-detail" class="component-detail" aria-live="off"></div><p class="small muted">Moving pulses represent weighted contributions (blue positive, amber negative) or derivatives (violet positive, amber negative), not physical signals. Pulse size follows magnitude, capped for readability. Green highlights a changed parameter; line thickness interpolates visually during a committed update. Numbers always show actual calculated values.</p></details>
+        <div class="metrics trace-metrics"><div><span>Prediction</span><strong id="prediction">—</strong></div><div><span>Target</span><strong id="actual-target">—</strong></div><div><span>Squared error</span><strong id="loss">—</strong></div></div>
+      </section>
+      <section class="panel parameters" aria-labelledby="parameters-title">
+        <h2 id="parameters-title">03 / Parameters</h2>
+        <p class="muted">Live values. Edit while paused; applying edits starts a new history.</p>
+        <div id="parameter-fields"></div>
+        <button id="apply" class="wide">Apply parameters / example</button>
+        <button id="discard" class="wide secondary">Discard unapplied edits</button>
+        <p class="muted small">Reset restores the last applied initial parameters and learning rate. Restore defaults returns to the C++ reference values.</p>
+        <details class="component-panel" id="guide-parameters"><summary>Weights, bias and learning rate</summary>
+          <p>Weights determine how strongly an input contributes and in which direction. Bias shifts the weighted sum even when both inputs are zero. Learning rate controls the size of each adjustment, not the speed of the animation.</p>
+          <p>Try changing one weight in Single neuron mode, then Apply parameters / example. Observe the prediction before training. For a hidden layer, weights and biases begin at different values so that the two neurons can learn different features. Identical initial parameters may keep them symmetric.</p>
+          <p>Very small learning rates may learn slowly; large ones may overshoot. The loss need not decrease on every example and successful convergence is not guaranteed.</p>
+        </details>
+      </section>
+    </div>
+    <div class="workspace lower">
+      <section class="panel" aria-labelledby="results-title"><h2 id="results-title">04 / Current predictions</h2><p class="muted">Evaluation with the current weights; no training updates are made. Classification threshold: 0.5.</p><div class="table-wrap"><table><thead><tr><th>x₁</th><th>x₂</th><th>Target</th><th>Prediction</th><th>Class</th><th>Match</th></tr></thead><tbody id="results"></tbody></table></div><p class="muted" id="evaluation-loss"></p><h3>Input-space classification</h3><canvas id="decision" width="420" height="290" aria-label="Current classification regions across both inputs"></canvas><p class="muted small">Blue = class 1, amber = class 0. Circles are actual training examples labelled with their targets; regions use the current model.</p>
+        <details class="component-panel" id="guide-classification"><summary>Why does XOR need a hidden layer?</summary>
+          <p>OR returns 1 if either input is 1. XOR (exclusive OR) returns 1 if exactly one input is 1. Its positive examples occupy opposite corners, so a single straight line cannot separate both classes.</p>
+          <p>A single sigmoid neuron has a straight classification boundary where its weighted sum is zero. Two hidden neurons can provide different intermediate responses, which the output neuron combines to create a non-linear boundary in the original input space. This architecture can learn XOR; it is not guaranteed for every initialisation.</p>
+          <p>Predictions of 0.5 or above are classified as 1; lower predictions as 0. Correct classification does not require an exact output of 0 or 1. These results evaluate the training examples, not generalisation to unseen data.</p>
+        </details></section>
+      <section class="panel" aria-labelledby="chart-title"><h2 id="chart-title">05 / Learning history</h2><p class="muted">Mean loss encountered before each parameter update during an epoch.</p><canvas id="loss-chart" width="600" height="290" aria-label="Chart of average training loss by epoch"></canvas><h3>Sigmoid activation</h3><label class="compact">Neuron<select id="sigmoid-neuron"></select></label><canvas id="sigmoid-chart" width="600" height="240" aria-label="Sigmoid curve with current weighted sum and tangent"></canvas><p id="sigmoid-caption" class="muted small"></p>
+        <details class="component-panel" id="guide-slope"><summary>Understand slopes without calculus</summary>
+          <p>Imagine moving a little along the horizontal axis of the sigmoid curve. If the curve is steep, the output changes more; if it is flat, the output changes less. The orange tangent shows the local slope. A derivative is this instantaneous rate of change.</p>
+          <p>The chain rule combines these sensitivities: if a change affects the weighted sum, which affects the prediction, which affects the loss, multiply the successive local slopes to find the overall sensitivity. Backpropagation applies this idea to the network.</p>
+          <p>Epoch loss is the average of the losses encountered before each example's update. Current mean loss in the predictions panel evaluates all examples using the same current parameters. These are different measurements.</p>
+        </details></section>
+    </div>
+    <section class="panel" aria-labelledby="calculations-title"><h2 id="calculations-title">06 / Calculation inspector</h2><p class="muted" id="calculation-caption"></p><div class="table-wrap"><table><thead><tr><th>Neuron</th><th>Weighted sum z</th><th>Activation p</th><th>dp/dz</th><th>dL/dp</th><th>dL/dz</th></tr></thead><tbody id="neuron-details"></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Before</th><th>Gradient</th><th>Change</th><th>After</th></tr></thead><tbody id="gradient-details"></tbody></table></div><p class="muted small">Only the output neuron has a target and loss. Backpropagation calculates derivatives of that final loss. A dash indicates a stage not yet displayed.</p>
+      <details class="component-panel" id="guide-maths"><summary>Optional mathematics: follow the calculations</summary>
+        <p>For two inputs x₁ and x₂, weights w₁ and w₂, bias b, prediction p, target t, and learning rate η:</p>
+        <p><strong>Forward:</strong> <code>z = x₁w₁ + x₂w₂ + b</code>; <code>p = 1 / (1 + exp(−z))</code>; <code>L = (t − p)²</code>.</p>
+        <p><strong>Backward:</strong> <code>dL/dp = 2(p − t)</code>; <code>dp/dz = p(1 − p)</code>; <code>dL/dz = (dL/dp)(dp/dz)</code>. The weight gradients are <code>(dL/dz)x₁</code> and <code>(dL/dz)x₂</code>; the bias gradient is <code>dL/dz</code>.</p>
+        <p><strong>Hidden layer:</strong> each hidden activation receives a loss derivative equal to the output neuron's dL/dz multiplied by its corresponding output weight. Multiply by the hidden neuron's sigmoid slope before calculating its own parameter gradients.</p>
+        <p><strong>Update:</strong> <code>new parameter = old parameter − η × gradient</code>. In the hidden-layer demonstration all nine gradients are calculated before any update.</p>
+        <p><strong>Try it:</strong> restore the Single neuron defaults: inputs (1, 0), target 1, weights (0.8, −0.4), bias −0.1. The weighted sum is 0.7, giving a prediction of approximately 0.668188 and a loss of 0.110099. Step through the three phases and compare with the inspector. The second weight has zero gradient for this example because its input is zero.</p>
+        <p class="small muted">See the <a href="https://github.com/bondandpollard/ai">C++ reference programs</a> for the corresponding calculations.</p>
+      </details></section>
+  </main>
+  <footer>From first principles · No external libraries or AI services · <a href="documents/USER_GUIDE.md">User guide (Markdown)</a> · <a href="https://github.com/bondandpollard/ai">C++ reference implementation</a></footer>
+</body>
+</html>
