@@ -240,33 +240,39 @@
     ctx.fillText(title, 20, 26);
     ctx.font = '12px system-ui';
     ctx.fillStyle = '#9eb1c8';
-    const subtitle = frame.phase === 'update' && frame.trace ? `Morphing from pre-update to post-update surface · ${(t * 100).toFixed(0)}%` : 'Surface height = prediction. Target posts and current predictions are shown for the training examples.';
+    const subtitle = frame.phase === 'update' && frame.trace ? `Morphing from pre-update to post-update surface · ${(t * 100).toFixed(0)}%` : 'Height = prediction. Posts mark training examples.';
     ctx.fillText(subtitle, 20, 46);
 
-    const panelX = width - 208, panelY = 18;
-    ctx.fillStyle = 'rgba(9,22,35,0.72)';
+    const panelWidth = 208, panelHeight = 104;
+    const panelX = width - panelWidth - 20, panelY = 18;
+    ctx.fillStyle = '#091623';
     ctx.strokeStyle = 'rgba(74,101,133,0.7)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(panelX, panelY, 188, 86, 10);
+    ctx.roundRect(panelX, panelY, panelWidth, panelHeight, 10);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#dce8f4';
     ctx.font = '600 12px system-ui';
     ctx.fillText('Legend', panelX + 14, panelY + 20);
     ctx.font = '11px system-ui';
-    ctx.fillStyle = '#9eb1c8';
-    ctx.fillText('Blue surface = prediction near 1', panelX + 14, panelY + 40);
-    ctx.fillText('Amber surface = prediction near 0', panelX + 14, panelY + 57);
-    ctx.fillText('Green post = current prediction', panelX + 14, panelY + 74);
-    ctx.fillText('Blue/amber post = target', panelX + 14, panelY + 91);
 
-    ctx.fillStyle = '#58bdf0';
-    ctx.fillRect(panelX + 150, panelY + 33, 10, 10);
-    ctx.fillStyle = '#f1ab67';
-    ctx.fillRect(panelX + 150, panelY + 50, 10, 10);
-    ctx.fillStyle = '#80d8ad';
-    ctx.fillRect(panelX + 150, panelY + 67, 10, 10);
+    const rows = [
+      { label: 'Surface: prediction near 1', colours: ['#58bdf0'] },
+      { label: 'Surface: prediction near 0', colours: ['#f1ab67'] },
+      { label: 'Post: current prediction', colours: ['#80d8ad'] },
+      { label: 'Post: target', colours: ['#58bdf0', '#f1ab67'] }
+    ];
+    rows.forEach((row, index) => {
+      const y = panelY + 40 + index * 17;
+      const swatchWidth = 10 / row.colours.length;
+      row.colours.forEach((colour, i) => {
+        ctx.fillStyle = colour;
+        ctx.fillRect(panelX + 14 + i * swatchWidth, y - 9, swatchWidth, 10);
+      });
+      ctx.fillStyle = '#9eb1c8';
+      ctx.fillText(row.label, panelX + 32, y);
+    });
 
     if (!reducedMotion && frame.phase === 'update' && frame.trace) {
       drawGlow(ctx, width * 0.5, 64, 28, 'rgba(128,216,173,0.14)');
