@@ -6,7 +6,9 @@ This application demonstrates how a small artificial neural network learns throu
 
 ## Getting started
 
-Download or clone the repository and open `index.html` in a modern browser. Keep the `css/` and `js/` folders in their original positions. JavaScript must be enabled. The application runs locally; internet access is needed only for external documentation links or a hosted deployment. If local-file access is restricted, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/`.
+**[Run How Neural Networks Learn online](https://bondandpollard.github.io/neural-network-visualiser/).** No installation is required.
+
+Alternatively, download or clone the repository and open `index.html` in a modern browser. Keep the `css/` and `js/` folders in their original positions. JavaScript must be enabled. The downloaded application runs locally without internet access; an internet connection is needed to access the hosted application or external links. If local-file access is restricted, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/`.
 
 Read the visible introduction and running instructions in the Experiment section. Select a demonstration, leave the reference settings unchanged and click **Run training**. Choose Slow to observe each calculation or Fast to watch many training examples. Select **3D · learning surface** in the Network view to see the learned predictions change. Use **Reset experiment** to start again.
 

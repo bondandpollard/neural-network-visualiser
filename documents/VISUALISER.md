@@ -4,6 +4,8 @@
 
 ## Installation
 
+**[Run How Neural Networks Learn online](https://bondandpollard.github.io/neural-network-visualiser/).**
+
 Clone or download the complete repository and open `index.html` in a modern browser. Keep the original directory structure intact. No external runtime libraries or services are used. The mathematical engine and its 27 regression tests remain unchanged since Stage 1. See [USER_GUIDE.md](USER_GUIDE.md) for local operation and the introductory experiments.
 
 ## Training controls
@@ -79,8 +81,8 @@ python test/visualiser-browser.test.py
 
 Set `CHROMIUM_PATH` to use a locally installed Chromium executable. All 15 browser check groups passed, including the seven contextual educational panels, the 50-example speed label, camera rotation by buttons and dragging, the new learning-surface view, zoom and reset, component selection, 2D fallback, changing animation frames, staged commits, parameter editing, OR, single-neuron XOR, pause/resume during a pending calculation, 5,000-epoch hidden XOR, mobile width, reduced motion and absence of browser exceptions. The hidden XOR run still displayed predictions 0.070415, 0.936063, 0.942592 and 0.062388 with last mean training loss 0.004065.
 
-The browser test injects the exact HTML, CSS and JavaScript files in declared order into a real Chromium page. It exercises controls and rendering but does not test local-file or hosted URL resolution. The developer has manually accepted the application in their browser. Hosted URL resolution remains to be verified after publication.
+The browser test injects the exact HTML, CSS and JavaScript files in declared order into a real Chromium page. It exercises controls and rendering but does not test local-file or hosted URL resolution. The developer has manually accepted the application in their browser. GitHub Pages is now enabled; independent verification of the hosted application remains to be confirmed.
 
 ## Release status
 
-The introductory instructions, seven contextual educational panels and [USER_GUIDE.md](USER_GUIDE.md) complete the agreed application scope. The application has been accepted for v1.0.0 release. Licence confirmation, GitHub Pages publication and website integration remain outstanding. A parameter-space loss landscape remains outside the agreed version 1 scope. Independent learner feedback is desirable; technical testing alone does not establish educational effectiveness. No website or reference C++ files have been modified.
+The introductory instructions, seven contextual educational panels and [USER_GUIDE.md](USER_GUIDE.md) complete the agreed application scope. Version 1.0.0 has been accepted for release. The repository is public, GitHub Pages is enabled and the project is released under the [MIT Licence](../LICENSE). Website integration and hosted application acceptance remain to be confirmed. A parameter-space loss landscape remains outside the agreed version 1 scope. Independent learner feedback is desirable; technical testing alone does not establish educational effectiveness. No website or reference C++ files were modified during development of the visualiser.

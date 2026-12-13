@@ -5,7 +5,7 @@ An interactive 3D exploration of artificial neural networks from first principle
 **Author:** Ian Bond — Bond & Pollard Ltd  
 **Project:** `neural-network-visualiser`  
 **Version:** 1.0.0 (11 December 2026)  
-**Status:** Feature-complete and accepted for release; public deployment and website integration pending
+**Status:** Feature-complete and published on GitHub Pages
 
 ## Licence
 
@@ -14,9 +14,11 @@ See [LICENSE](LICENSE) for details.
 
 ## Quick start
 
+**[Run How Neural Networks Learn online](https://bondandpollard.github.io/neural-network-visualiser/)**
+
 Clone or download this repository and open `index.html` in a modern browser. No runtime libraries, build step or AI service are required. Select a demonstration and click **Run training**. Use the introductory instructions and **Start here** panel in the Experiment section, or read the [User Guide](documents/USER_GUIDE.md). Choose **3D · learning surface** to watch the predictions change. Slow displays individual calculation phases; Fast processes 50 examples per batch. The [engine](documents/ENGINE.md) and [visualiser](documents/VISUALISER.md) documents explain implementation and testing.
 
-Run `node --test test/*.test.js` from the repository root. The optional browser regression script requires Python Playwright and Chromium. Public deployment is pending.
+Run `node --test test/*.test.js` from the repository root. The optional browser regression script requires Python Playwright and Chromium.
 
 ## 1. Introduction
 
@@ -195,15 +197,14 @@ The mathematical engine must not depend on the DOM, Canvas, the renderer or anim
 
 The delivered application uses lightweight Canvas-based perspective projection for both 3D views and SVG for the static network diagram. It has no external runtime dependencies or general-purpose graphics engine.
 
-The application consists of static files, with GitHub Pages as the intended public deployment platform. No account creation, server-side storage, telemetry or external AI API is required. It runs locally after downloading the files; the user guide explains how to use a local static HTTP server if necessary.
+The application consists of static files, published using GitHub Pages. No account creation, server-side storage, telemetry or external AI API is required. It runs locally after downloading the files; the user guide explains how to use a local static HTTP server if necessary.
 
 ### 5.1 Repository structure
 
 ```text
 neural-network-visualiser/
-├── .gitignore
 ├── README.md
-├── LICENSE                         # Select licence before public release
+├── LICENSE
 ├── index.html
 ├── css/
 │   └── neural-network.css
@@ -224,7 +225,7 @@ neural-network-visualiser/
     └── visualiser-browser.test.py
 ```
 
-The application resides at the repository root. Confirm the licence before publication.
+The application resides at the repository root and is released under the MIT Licence.
 
 ## 6. Regression testing
 
@@ -283,9 +284,9 @@ Development followed Gall's Law: establish a simple working system, verify it, a
 | 5 | Educational explanations | Contextual explanations, optional mathematics and user guide. |
 | 6 | Release and website integration | Regression and acceptance tests pass; documentation and deployment are complete. |
 
-Stages 1–5 and the final introductory instructions have been accepted by the developer. Stage 6 comprises release preparation, publication and website integration. Each development stage left a working, testable implementation. The static 2D view remains available alongside the two 3D views.
+Stages 1–5 and the final introductory instructions have been accepted by the developer. Stage 6 includes the completed release preparation and GitHub publication, with hosted application and website integration checks tracked below. Each development stage left a working, testable implementation. The static 2D view remains available alongside the two 3D views.
 
-Version 1.0.0 is feature-complete. Optional enhancements will be considered separately after release.
+Version 1.0.0 is feature-complete and published. Optional enhancements will be considered separately.
 
 ## 8. Scope control
 
@@ -311,7 +312,7 @@ If an enhancement does not meet these criteria, it should be deferred or rejecte
 
 ## 9. Release acceptance criteria
 
-Development acceptance is recorded below; the external publication checks remain open.
+Development acceptance and publication are recorded below; hosted application operation and website integration checks remain to be confirmed.
 
 - [x] All four demonstrations implemented and accepted.
 - [x] All 40 JavaScript regression tests passed.
@@ -323,22 +324,22 @@ Development acceptance is recorded below; the external publication checks remain
 - [x] Numerical activation, weight, bias and gradient inspectors implemented.
 - [x] Introductory instructions, contextual explanations and optional mathematics implemented and accepted by the developer.
 - [x] README, engine documentation, visualiser documentation and user guide updated for v1.0.0.
-- [ ] Confirm licence and publish repository; verify GitHub Pages operation.
+- [x] MIT licence confirmed.
+- [x] Repository published and GitHub Pages enabled.
+- [ ] Verify hosted application operation.
 - [ ] Add and acceptance-test website links.
 
 The developer has manually accepted the application. Independent learner feedback remains desirable; no formal learner walkthrough is recorded and educational effectiveness has not been established. Browser regression tests do not establish hosted URL resolution or comprehensive accessibility conformance.
 
 ## 10. Website integration
 
-The intended GitHub Pages address, once enabled and verified, is:
+The application is published on GitHub Pages:
 
-```text
-https://bondandpollard.github.io/neural-network-visualiser/
-```
+[How Neural Networks Learn](https://bondandpollard.github.io/neural-network-visualiser/)
 
-Add a launch button to the existing AI technical article and a concise entry on the Bond & Pollard Applications page. The new repository can be linked from that entry. Check existing Downloads content before deciding whether an amendment is necessary.
+Confirm that the existing AI technical article and the Bond & Pollard Applications page link to the published application, and that the Applications entry links to the repository. Check existing Downloads content before deciding whether an amendment is necessary.
 
-The application is intended to be hosted separately from the production ROTA and RUNOFF Index applications. The original `ai` C++ repository remains unchanged.
+The application is hosted separately from the production ROTA and RUNOFF Index applications. The original `ai` C++ repository remains unchanged.
 
 ## 11. References
 
